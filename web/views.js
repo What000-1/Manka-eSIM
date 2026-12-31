@@ -234,7 +234,7 @@ export function settings(ctx) {
     ${setting('backup-reminder','clock','备份提醒',p.backupAfter?'每 '+p.backupAfter+' 次变更':'已关闭')}
     ${setting('export','export','导出加密备份',cards.length+' 张')}
     ${setting('import','import','导入备份')}
-    ${setting('about','info','关于漫卡','1.3.0')}
+    ${setting('about','info','关于漫卡','1.3.1')}
     </section><p class="hint">${ctx.state.backup.lastExport?'上次导出 '+rateTime(ctx.state.backup.lastExport)+'。':'尚未导出本机备份。'}${ctx.state.backup.changes?'有 '+ctx.state.backup.changes+' 次变更尚未备份。':''}卸载前请先导出备份。应用不会自动充值、发短信或安装 eSIM。</p>`;
 }
 

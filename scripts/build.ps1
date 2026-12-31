@@ -8,7 +8,7 @@ $tools = Join-Path $Sdk "build-tools/$ToolsVersion"
 $platform = Join-Path $Sdk 'platforms/android-35/android.jar'
 $src = 'app/src/main'
 $out = "build/apk-$([guid]::NewGuid().ToString('N').Substring(0,8))"
-$apk = 'dist/Manka-eSIM-1.3.0.apk'
+$apk = 'dist/Manka-eSIM-1.3.1.apk'
 function Invoke-BuildTool([string] $Exe, [string[]] $Arguments) {
     & $Exe @Arguments
     if ($LASTEXITCODE -ne 0) { throw "$Exe failed ($LASTEXITCODE)" }
@@ -24,7 +24,7 @@ $manifest.Save((Join-Path (Get-Location) "$out/AndroidManifest.xml"))
 Invoke-BuildTool "$tools/aapt2.exe" @('compile','--dir',"$src/res",'-o',"$out/resources.zip")
 Invoke-BuildTool "$tools/aapt2.exe" @('link','-o',"$out/base.apk",'-I',$platform,'--manifest',"$out/AndroidManifest.xml",
     '-A',"$src/assets",'--java',"$out/gen",'--min-sdk-version','26','--target-sdk-version','35',
-    '--version-name','1.3.0','--version-code','8',"$out/resources.zip")
+    '--version-name','1.3.1','--version-code','9',"$out/resources.zip")
 $sources = Get-ChildItem -Path "$src/java","$out/gen" -Recurse -Filter '*.java' | Select-Object -ExpandProperty FullName
 Invoke-BuildTool 'javac' (@('--release','17','-encoding','UTF-8','-classpath',$platform,'-d',"$out/classes") + $sources)
 Invoke-BuildTool 'jar' @('cf',"$out/code.jar",'-C',"$out/classes",'.')

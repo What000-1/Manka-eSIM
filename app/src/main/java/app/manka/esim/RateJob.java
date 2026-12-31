@@ -7,12 +7,14 @@ import android.app.job.JobService;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.net.ConnectivityManager;
 import android.net.Network;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.PersistableBundle;
 import org.json.JSONObject;
+import java.io.IOException;
 import java.net.URL;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -86,6 +88,10 @@ public final class RateJob extends JobService {
             JSONObject old = data.optJSONObject("quote");
             URL url = new URL(RateFeed.URL_STRING);
             try {
+                // A job can be the first component in a new process. Network.openConnection
+                // needs ConnectivityManager for the proxy settings even without a WebView.
+                if (network != null && ctx.getSystemService(ConnectivityManager.class) == null)
+                    throw new IOException("Connectivity service unavailable");
                 HttpsURLConnection connection = (HttpsURLConnection) (network == null
                         ? url.openConnection() : network.openConnection(url));
                 JSONObject quote = RateFeed.download(connection, old == null ? 0 : old.optLong("timestamp"));

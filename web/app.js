@@ -170,7 +170,7 @@ function changeMonth(direction) {
   ctx.month=d.toISOString().slice(0,7);ctx.day='';draw();
 }
 function about() {
-  const el=sheet('关于漫卡',`<div class="about"><img src="wallet.svg" width="130" alt=""><h2>漫卡 eSIM</h2><p>1.3.0</p></div>
+  const el=sheet('关于漫卡',`<div class="about"><img src="wallet.svg" width="130" alt=""><h2>漫卡 eSIM</h2><p>1.3.1</p></div>
     <p class="explain">用于管理 eSIM 和实体 SIM 的保号日期、周期、余额及续期支出。数据存储在本机，日期以北京时间为准。</p>
     <p class="hint">电话卡规则来自 eSIM Panel 收录的 BankNav 静态目录。联网汇率由 ExchangeRate.fun 提供。更新时仅下载公开报价，不上传卡包内容。汇率和套餐信息仅供参考，请以实际账单为准。</p>
     <details><summary>开源许可${icon('down',17)}</summary><pre></pre></details>`);
