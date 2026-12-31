@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">漫卡 eSIM</string>
+    <style name="AppTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#E4F1FF</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:colorAccent">#1065EA</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+</resources>

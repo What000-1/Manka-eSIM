@@ -1,0 +1,16 @@
+{
+  "name": "manka-esim",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "country-flag-icons": "1.6.20",
+    "esbuild": "0.28.1",
+    "libphonenumber-js": "1.13.19"
+  },
+  "scripts": {
+    "flags": "node scripts/flags.mjs && node scripts/bundle.mjs",
+    "bundle": "node scripts/bundle.mjs",
+    "test": "node scripts/bundle.mjs && node --test tests/*.test.mjs",
+    "preview": "node scripts/bundle.mjs && node scripts/preview.mjs"
+  }
+}

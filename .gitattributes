@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+app/src/main/assets/index.html linguist-generated=true
+web/flags/data.js linguist-generated=true
+web/flags/flags.css linguist-generated=true
+web/vendor/** linguist-vendored=true
